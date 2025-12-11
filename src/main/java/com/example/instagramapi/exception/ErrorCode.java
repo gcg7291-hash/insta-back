@@ -4,10 +4,14 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 
+
 @Getter
 @RequiredArgsConstructor
 public enum ErrorCode {
 
+    // Oauth
+    OAUTH_TOKEN_FAILED(HttpStatus.UNAUTHORIZED, "OAUTH_TOKEN_FAILED", "토큰발행실패"),
+    OAUTH_USER_INFO_FAILED(HttpStatus.UNAUTHORIZED, "OAUTH_USER_FAILED", "소셜유저정보조회실패"),
     // Auth
     DUPLICATE_USERNAME(HttpStatus.CONFLICT, "DUPLICATE_USERNAME", "이미 사용 중인 사용자명입니다"),
     DUPLICATE_EMAIL(HttpStatus.CONFLICT, "DUPLICATE_EMAIL", "이미 사용 중인 이메일입니다"),
